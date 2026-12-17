@@ -29,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wickedlista.CommonFormTextField
 import com.example.wickedlista.R
 import com.example.wickedlista.StyleButton
@@ -61,7 +61,7 @@ fun HomeScreen(
 ) {
 
     homeScreenViewModel.getLists()
-    val homeScreenUIStateCollected = homeScreenViewModel.uiState.collectAsState()
+    val homeScreenUIStateCollected = homeScreenViewModel.uiState.collectAsStateWithLifecycle()
 
     val showCreateDialog = homeScreenUIStateCollected.value.showCreateDialog
     val showDeletionDialog = homeScreenUIStateCollected.value.showDeletionDialog
@@ -196,7 +196,7 @@ fun DeletionDialog(homeScreenViewModel: HomeScreenViewModel) {
             usePlatformDefaultWidth = true
         )
     ) {
-        val current = homeScreenViewModel.uiState.collectAsState().value.currentlySelectedHomeList
+        val current = homeScreenViewModel.uiState.collectAsStateWithLifecycle().value.currentlySelectedHomeList
 
         Card {
             Column(
@@ -246,7 +246,7 @@ fun DeletionDialog(homeScreenViewModel: HomeScreenViewModel) {
 @OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
 fun CreateListDialog(homeScreenViewModel: HomeScreenViewModel) {
-    val homeScreenUIState = homeScreenViewModel.uiState.collectAsState() //CURT - will not be call on state change. Seems state change is only recognized in HomeScreen(...)
+    val homeScreenUIState = homeScreenViewModel.uiState.collectAsStateWithLifecycle() //CURT - will not be call on state change. Seems state change is only recognized in HomeScreen(...)
     val shouldShow = homeScreenUIState.value.showCreateDialog
     if (shouldShow) {
         val titleState = homeScreenViewModel.categorySavedState

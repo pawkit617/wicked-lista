@@ -24,6 +24,7 @@ room = "2.8.4"
 splashscreen = "1.0.0"
 viewModelSavedState = "2.11.0"
 animationCore = "1.12.1"
+lifecycleRuntimeCompose = "2.11.1"
 
 [libraries]
 
@@ -68,6 +69,7 @@ mockito-core = {group = "org.mockito", name = "mockito-core", version.ref = "moc
 mockk-io = {group = "io.mockk", name = "mockk", version.ref = "mockk"}
 androidx-junit-ktx = { group = "androidx.test.ext", name = "junit-ktx", version.ref = "junitKtx" }
 androidx-compose-animation-core = { group = "androidx.compose.animation", name = "animation-core", version.ref = "animationCore" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose" }
 #androidx-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundationVersion" }
 
 
