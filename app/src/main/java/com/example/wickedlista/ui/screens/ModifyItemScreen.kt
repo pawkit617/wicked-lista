@@ -31,7 +31,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wickedlista.CommonFormTextField
 import com.example.wickedlista.R
 import com.example.wickedlista.StyleButton
@@ -68,7 +68,7 @@ fun AddItemScreen(
 
 @Composable
 fun AddItemForm(modifyItemViewModel: ModifyItemViewModel, ownerId: Int) {
-    val addItemUIState by modifyItemViewModel.uiState.collectAsState()
+    val addItemUIState by modifyItemViewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(key1 = ownerId) {
         modifyItemViewModel.checkItemsStatusesForOwnerId(ownerId)
     }
@@ -131,7 +131,7 @@ fun EditItemScreen(
         modifyItemViewModel.prepopulateFormWithItemInfo(ownerId, savedItemLabel, savedItemDesc, currentStatus)
     }
 
-    val modifyItemUIState by modifyItemViewModel.uiState.collectAsState()
+    val modifyItemUIState by modifyItemViewModel.uiState.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -146,7 +146,7 @@ fun EditItemScreen(
         ) {
             ItemInfo(modifyItemViewModel)
             ErrorMessageDisplayWithinCard(modifyItemUIState)
-            HelpMessageForStatus(modifyItemViewModel.uiState.collectAsState().value)
+            HelpMessageForStatus(modifyItemViewModel.uiState.collectAsStateWithLifecycle().value)
             ItemStatuses(modifyItemViewModel)
         }
         GetBoxAsDropShadow()
@@ -178,7 +178,7 @@ fun EditItemScreen(
                     onClick = { onDoneEditingItems() },
                     text = stringResource(R.string.cancel),
                 )
-                val statusType = modifyItemViewModel.uiState.collectAsState().value.statusType
+                val statusType = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value.statusType
                 StyleButton(
                     onClick = {
                         val status = modifyItemViewModel.updateSavedItem(
@@ -237,7 +237,7 @@ fun ItemInfo(modifyItemViewModel: ModifyItemViewModel) {
 @OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
 fun ItemStatusAsCheckboxSwitch(modifyItemViewModel: ModifyItemViewModel) {
-    val addItemUiState = modifyItemViewModel.uiState.collectAsState().value
+    val addItemUiState = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value
     if (addItemUiState.statusType.type != StatusType.MenuStatusType.type) {
         Card(
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
@@ -259,7 +259,7 @@ fun ItemStatusAsCheckboxSwitch(modifyItemViewModel: ModifyItemViewModel) {
 
 @Composable
 fun ItemStatusConfigWithLabelAndSwitch(modifyItemViewModel: ModifyItemViewModel) {
-    val localUiState = modifyItemViewModel.uiState.collectAsState().value
+    val localUiState = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value
     Column(
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -307,7 +307,7 @@ fun ItemStatusConfigWithLabelAndSwitch(modifyItemViewModel: ModifyItemViewModel)
 
 @Composable
 fun ItemStatusAsCheckbox(modifyItemViewModel: ModifyItemViewModel) {
-    val localUiState = modifyItemViewModel.uiState.collectAsState().value
+    val localUiState = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value
     Row(
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
@@ -355,7 +355,7 @@ fun HelpMessageForStatus(addItemUIState: AddItemUIState) {
 @OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
 fun ItemStatuses(modifyItemViewModel: ModifyItemViewModel) {
-    val addItemUIState = modifyItemViewModel.uiState.collectAsState().value
+    val addItemUIState = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value
     if (!addItemUIState.useCheckboxStatus) {
         Card(
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
@@ -435,7 +435,7 @@ fun StatusAsMenu(modifyItemViewModel: ModifyItemViewModel) {
         modifier = Modifier.background(Color.White),
         onDismissRequest = { expanded = false }
     ) {
-        val createdStatuses = modifyItemViewModel.uiState.collectAsState().value.itemStatuses
+        val createdStatuses = modifyItemViewModel.uiState.collectAsStateWithLifecycle().value.itemStatuses
         createdStatuses.forEach {
             val nameOfStatus = it
             DropdownMenuItem(
@@ -455,7 +455,7 @@ fun StatusAsMenu(modifyItemViewModel: ModifyItemViewModel) {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationStyleApi::class)
 @Composable
 fun SuccessAddMoreDialog(modifyItemViewModel: ModifyItemViewModel, onDoneAction: () ->Unit) {
-    if (modifyItemViewModel.uiState.collectAsState().value.showSuccessAddMoreItemDialog) {
+    if (modifyItemViewModel.uiState.collectAsStateWithLifecycle().value.showSuccessAddMoreItemDialog) {
         BasicAlertDialog(
             onDismissRequest = { modifyItemViewModel.setShowSuccessAddMoreItemDialog(false) }
         ) {

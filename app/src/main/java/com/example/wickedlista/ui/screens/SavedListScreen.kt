@@ -33,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wickedlista.CommonFormTextField
 import com.example.wickedlista.R
 import com.example.wickedlista.StyleButton
@@ -76,7 +76,7 @@ fun SavedListScreen(
         savedItemDesc: String, currentStatus: String,
         ownerId: Int) -> Unit
 ) {
-    val savedListViewModelState by savedListViewModel.uiState.collectAsState() //using 'by' allows u to avoid .value()
+    val savedListViewModelState by savedListViewModel.uiState.collectAsStateWithLifecycle() //using 'by' allows u to avoid .value()
     LaunchedEffect(savedListViewModelState.allSavedLists.size) {
         savedListViewModel.getAllSavedListsForCategoryId(categoryId)
     }
@@ -146,7 +146,7 @@ fun OwnersWithListItems(
 
 @Composable
 fun OwnersOfSavedList(savedLists: List<SavedLists>, savedListViewModel: SavedListViewModel, modifier: Modifier) {
-    val currentlySelectedOwner = savedListViewModel.uiState.collectAsState().value.selectedOwner
+    val currentlySelectedOwner = savedListViewModel.uiState.collectAsStateWithLifecycle().value.selectedOwner
     LazyColumn(
         modifier = modifier.fillMaxHeight(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -228,14 +228,14 @@ fun ItemsOfSavedLists(
     onEditIconButtonClick: (savedItemId: Int, savedItemLabel: String, savedItemDesc: String, currentStatus: String, ownerId: Int) -> Unit,
     modifier: Modifier
 ) {
-    val savedListUIState by savedListViewModel.uiState.collectAsState()
+    val savedListUIState by savedListViewModel.uiState.collectAsStateWithLifecycle()
     savedListViewModel.getAllSavedItemsForSelectedOwner()
 
     val savedLists = savedListUIState.allSavedItemsForList
     if (savedListUIState.showHintScreenToAddItems) {
         HintToAddItemsToOwner(modifier = modifier)
     } else {
-        val ownerId = savedListViewModel.uiState.collectAsState().value.selectedOwner.first
+        val ownerId = savedListViewModel.uiState.collectAsStateWithLifecycle().value.selectedOwner.first
         ContainerOfListItems(ownerId,savedLists, onEditIconButtonClick, modifier, savedListViewModel)
     }
 }
@@ -389,7 +389,7 @@ fun BottomButtonEditRow(
     modifier: Modifier = Modifier,
     onButtonClick: (Int) -> Unit
 ) {
-    val savedListUIState by savedListViewModel.uiState.collectAsState()
+    val savedListUIState by savedListViewModel.uiState.collectAsStateWithLifecycle()
     val selectedOwnerId = savedListUIState.selectedOwner.first
 
     Row(
@@ -461,8 +461,8 @@ fun BottomIconButton(
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationStyleApi::class)
 @Composable
 fun AddOwnerDialog(savedListViewModel: SavedListViewModel, categoryId: Int) {
-    if (savedListViewModel.uiState.collectAsState().value.showAddOwnerDialog) {
-        val collectedUiState = savedListViewModel.uiState.collectAsState().value
+    if (savedListViewModel.uiState.collectAsStateWithLifecycle().value.showAddOwnerDialog) {
+        val collectedUiState = savedListViewModel.uiState.collectAsStateWithLifecycle().value
 
         BasicAlertDialog(
             onDismissRequest = { savedListViewModel.setShowAddOwner(false)}
@@ -528,7 +528,7 @@ fun AddOwnerDialog(savedListViewModel: SavedListViewModel, categoryId: Int) {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationStyleApi::class)
 @Composable
 fun DeleteOwnerDialog(ownerToDelete: Pair<Int, String>, savedListViewModel: SavedListViewModel) {
-    if (savedListViewModel.uiState.collectAsState().value.showDeletionDialog) {
+    if (savedListViewModel.uiState.collectAsStateWithLifecycle().value.showDeletionDialog) {
         BasicAlertDialog(
             onDismissRequest = { savedListViewModel.setShowDeletionOwner(false) }
         ) {
@@ -581,7 +581,7 @@ fun DeleteOwnerDialog(ownerToDelete: Pair<Int, String>, savedListViewModel: Save
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationStyleApi::class)
 @Composable
 fun WarningForDeletingLastOwnerDialog(savedListViewModel: SavedListViewModel) {
-    if (savedListViewModel.uiState.collectAsState().value.showDeletionOfLastOwnerDialog) {
+    if (savedListViewModel.uiState.collectAsStateWithLifecycle().value.showDeletionOfLastOwnerDialog) {
         BasicAlertDialog(
             onDismissRequest = {savedListViewModel.setShowDeletionOfLastOwnerWarning(false)}
         ) {
